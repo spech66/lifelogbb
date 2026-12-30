@@ -48,10 +48,7 @@ namespace LifelogBb.Controllers
                 {
                     DtStart = new CalDateTime(DateTime.SpecifyKind(habit.StartDate!.Value, DateTimeKind.Unspecified)),
                     DtEnd = new CalDateTime(DateTime.SpecifyKind(habit.EndDate!.Value, DateTimeKind.Unspecified)),
-                    RecurrenceRules = new List<RecurrencePattern>
-                    {
-                        new RecurrencePattern(RecurrenceRuleHelper.Normalize(habit.RecurrenceRules!))
-                    }
+                    RecurrenceRule = new RecurrenceRule(RecurrenceRuleHelper.Normalize(habit.RecurrenceRules!))
                 });
 
                 var calStart = new CalDateTime(DateTime.SpecifyKind(now.Date, DateTimeKind.Unspecified));
@@ -295,9 +292,8 @@ namespace LifelogBb.Controllers
 
                 if (habit.RecurrenceRules != null)
                 {
-                    // Ical.Net 5: RecurrencePattern constructor no longer accepts the "RRULE:" prefix
-                    RecurrencePattern recurrenceRule = new RecurrencePattern(RecurrenceRuleHelper.Normalize(habit.RecurrenceRules));
-                    calEvent.RecurrenceRules = new List<RecurrencePattern>() { recurrenceRule };
+                    // Ical.Net 5: RecurrenceRule constructor does not accept the "RRULE:" prefix
+                    calEvent.RecurrenceRule = new RecurrenceRule(RecurrenceRuleHelper.Normalize(habit.RecurrenceRules));
                 }
 
                 // Reminders trigger relative to DTSTART, so they repeat with every occurrence

@@ -74,9 +74,11 @@
         }
 
             images.forEach(imgData => {
-                fabric.Image.fromURL(imgData.url).then(function (oImg) {
+                fabric.FabricImage.fromURL(imgData.url).then(function (oImg) {
                     oImg.scale(0.4);
                     oImg.set({
+                        originX: 'left', // Fabric 7 defaults to center
+                        originY: 'top',
                         left: getRandomIntInclusive(40, 600),
                         top: getRandomIntInclusive(40, 600),
                         angle: getRandomIntInclusive(0, 60) - 30,
@@ -88,7 +90,9 @@
             });
 
         nonImages.forEach(txtData => {
-            var text = new fabric.Text(txtData.title, {
+            var text = new fabric.FabricText(txtData.title, {
+                originX: 'left',
+                originY: 'top',
                 left: getRandomIntInclusive(40, 600),
                 top: getRandomIntInclusive(40, 600),
                 angle: getRandomIntInclusive(0, 60) - 30,

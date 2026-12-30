@@ -61,7 +61,7 @@
 @section Scripts
     {
     <script src="~/lib/regression/regression.min.js"></script>
-    <script src="~/lib/tabler/core/dist/libs/apexcharts/dist/apexcharts.min.js"></script>
+    <script src="~/lib/apexcharts/dist/apexcharts.min.js"></script>
     <script type="text/javascript">
         function Measurement(data) {
             this.date = data.createdAt;
@@ -132,7 +132,8 @@
                 (new Date(dat.x)).getTime(),
                 +dat.y
             ]);
-            const result = regression('linear', arrayData);
+            // The x values are timestamps, so the slope is tiny and would be rounded to 0 by the default precision of 2.
+            const result = regression.linear(arrayData, { precision: 20 });
 
             const trend = [
                 {

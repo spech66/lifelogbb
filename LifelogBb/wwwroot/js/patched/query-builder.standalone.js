@@ -1,3 +1,8 @@
+/*
+ * LOCALLY PATCHED copy of jQuery-QueryBuilder 3.0.0 (Bootstrap 5 tooltip and popover fixes).
+ * It lives outside wwwroot/lib and is not listed in libman.json, so "libman restore" cannot overwrite it.
+ * Re-apply the changes in "bt-tooltip-errors" and "filter-description" when updating to a new version.
+ */
 /*!
  * jQuery.extendext 1.0.0
  *

@@ -279,8 +279,8 @@ namespace LifelogBb.Controllers
                     DtEnd = new CalDateTime(DateTime.SpecifyKind(habit.EndDate.Value, DateTimeKind.Unspecified)),
                     Summary = habit.Name,
                     Description = habit.Description,
-                    // Ical.Net 5: RecurrencePattern constructor no longer accepts the "RRULE:" prefix
-                    RecurrenceRules = new List<RecurrencePattern> { new RecurrencePattern(RecurrenceRuleHelper.Normalize(habit.RecurrenceRules)) }
+                    // Ical.Net 5: RecurrenceRule constructor does not accept the "RRULE:" prefix
+                    RecurrenceRule = new RecurrenceRule(RecurrenceRuleHelper.Normalize(habit.RecurrenceRules))
                 });
                 var calStartDate = new CalDateTime(DateTime.SpecifyKind(startDate, DateTimeKind.Unspecified));
                 var calEndDate = new CalDateTime(DateTime.SpecifyKind(endDate, DateTimeKind.Unspecified));

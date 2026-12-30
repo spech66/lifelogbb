@@ -30,21 +30,22 @@
 </div>
 
 @section Styles {
+    <link rel="stylesheet" href="~/lib/fullcalendar/skeleton.css" />
+    <link rel="stylesheet" href="~/lib/fullcalendar/themes/classic/theme.css" />
+    <link rel="stylesheet" href="~/lib/fullcalendar/themes/classic/palette.css" />
     <style>
-        #journal-calendar .fc-multimonth-daygrid-table .fc-day-today {
-            background-color: rgba(var(--tblr-primary-rgb), 0.1);
-        }
-        #journal-calendar .fc-event {
+        #journal-calendar .journal-day {
             cursor: pointer;
         }
-        #journal-calendar .fc-day {
-            cursor: pointer;
+        #journal-calendar .journal-day-today {
+            background-color: color-mix(in srgb, var(--tblr-primary) 10%, transparent);
         }
     </style>
 }
 
 @section Scripts {
-    <script src="~/lib/fullcalendar/index.global.min.js"></script>
+    <script src="~/lib/fullcalendar/all/global.js"></script>
+    <script src="~/lib/fullcalendar/themes/classic/global.js"></script>
     <script>
         document.addEventListener('DOMContentLoaded', function () {
             var calendarEl = document.getElementById('journal-calendar');
@@ -59,8 +60,11 @@
                 height: 'auto',
                 events: '/Journals/CalendarEvents',
                 eventDisplay: 'background',
-                eventColor: 'var(--tblr-primary)',
-                eventDidMount: function (info) {
+                backgroundEventColor: 'var(--tblr-primary)',
+                dayCellClass: function (info) {
+                    return info.isToday ? 'journal-day journal-day-today' : 'journal-day';
+                },
+                backgroundEventDidMount: function (info) {
                     info.el.setAttribute('title', 'Journal entry');
                 },
                 eventsSet: function (events) {
