@@ -14,4 +14,11 @@
     $.validator.methods.number = function (value, element) {
         return this.optional(element) || /^-?(?:\d+|\d{1,3}(?:[\s\.,]\d{3})+)(?:[\.,]\d+)?$/.test(value);
     }
+
+    // jquery-validation throws for the step attribute on time inputs, which aborts the validation of
+    // the whole form. The browser handles step on date and time inputs itself, so skip the check there.
+    var defaultStepMethod = $.validator.methods.step;
+    $.validator.methods.step = function (value, element, param) {
+        return /^(date|datetime-local|month|time|week)$/.test(element.type) || defaultStepMethod.call(this, value, element, param);
+    }
 </script>
