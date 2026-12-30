@@ -4,6 +4,8 @@ FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS base
 WORKDIR /app
 # Since .NET 8 the images listen on 8080 by default. Keep port 80 as documented in the README.
 ENV ASPNETCORE_HTTP_PORTS=80
+# Create or update the database schema when the container starts.
+ENV Database__MigrateOnStartup=true
 EXPOSE 80
 
 FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build

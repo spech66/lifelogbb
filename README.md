@@ -60,6 +60,9 @@ docker build . -f LifelogBb/Dockerfile -t lifelogbb
 docker run -v lifelogbbdatabase:/database -p 80:80 lifelogbb
 ```
 
+The container creates and migrates the database on startup. Back up the database before updating to a new version.
+Set the environment variable `Database__MigrateOnStartup=false` to disable this and run the migrations yourself.
+
 ## Build and run from source
 
 * Install [dotnet](https://dotnet.microsoft.com/download) SDK
