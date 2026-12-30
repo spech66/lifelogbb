@@ -56,9 +56,8 @@ cd lifelogbb
 Set database path to `"/database"` in the `appsettings`.
 
 ```sh
-cd LifelogBb
-docker build . -t lifelogbb
-docker run -v lifelogbbdatabase:/database -p 80:80 -p 443:443 lifelogbb
+docker build . -f LifelogBb/Dockerfile -t lifelogbb
+docker run -v lifelogbbdatabase:/database -p 80:80 lifelogbb
 ```
 
 ## Build and run from source

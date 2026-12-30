@@ -1,11 +1,12 @@
 #See https://aka.ms/containerfastmode to understand how Visual Studio uses this Dockerfile to build your images for faster debugging.
 
-FROM mcr.microsoft.com/dotnet/aspnet:6.0 AS base
+FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS base
 WORKDIR /app
+# Since .NET 8 the images listen on 8080 by default. Keep port 80 as documented in the README.
+ENV ASPNETCORE_HTTP_PORTS=80
 EXPOSE 80
-EXPOSE 443
 
-FROM mcr.microsoft.com/dotnet/sdk:6.0 AS build
+FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
 WORKDIR /src
 COPY ["LifelogBb/LifelogBb.csproj", "LifelogBb/"]
 RUN dotnet restore "LifelogBb/LifelogBb.csproj"
