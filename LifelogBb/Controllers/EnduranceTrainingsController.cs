@@ -126,7 +126,8 @@ namespace LifelogBb.Controllers
         {
             var exercises = await _context.EnduranceTrainings.Select(s => s.Exercise).Distinct().ToListAsync();
             ViewData["ExerciseList"] = string.Join(",", exercises);
-            return View(new EnduranceTraining { Date = DateTime.UtcNow.Date });
+            // An empty duration makes mobile time pickers open at the current time of day, so start at one hour.
+            return View(new EnduranceTraining { Date = DateTime.UtcNow.Date, Duration = TimeSpan.FromHours(1) });
         }
 
         // POST: EnduranceTrainings/Create
